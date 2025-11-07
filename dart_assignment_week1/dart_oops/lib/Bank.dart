@@ -1,34 +1,39 @@
-// requirement4.dart
 import 'bank_account.dart';
 
 class Bank {
   List<BankAccount> accounts = [];
 
-  void addAccount(BankAccount account) {
+  // Add a new account
+  void createAccount(BankAccount account) {
     accounts.add(account);
-    print('Account for ${account.holderName} created successfully.\n');
+    print('Account ${account.accountNumber} created.');
   }
 
-  BankAccount? findAccount(int accNo) {
-    try {
-      return accounts.firstWhere((a) => a.accountNumber == accNo);
-    } catch (e) {
-      return null;
+  // Find account by account number
+  BankAccount findAccount(int accNo) {
+    for (var acc in accounts) {
+      if (acc.accountNumber == accNo) return acc;
     }
+    throw Exception('Account not found');
   }
 
-  void transferMoney(int fromAccNo, int toAccNo, double amount) {
+  // Transfer money between accounts
+  void transfer(int fromAccNo, int toAccNo, double amount) {
     var from = findAccount(fromAccNo);
     var to = findAccount(toAccNo);
 
-    if (from == null || to == null) {
-      print('One or both accounts not found.');
-      return;
-    }
-
     from.withdraw(amount);
     to.deposit(amount);
-    print('Transferred \$${amount.toStringAsFixed(2)} '
-        'from ${from.holderName} to ${to.holderName}.\n');
+
+    print('Transferred \$${amount.toStringAsFixed(2)} from $fromAccNo to $toAccNo.');
+  }
+
+  // Print info of all accounts
+  void generateReport() {
+    print('--- Bank Accounts Report ---');
+    for (var acc in accounts) {
+      acc.displayInfo();
+    }
+    print('----------------------------');
   }
 }

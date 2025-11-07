@@ -1,35 +1,34 @@
-// main.dart
-import 'bank_account.dart';
-import 'account_types.dart';
 import 'bank.dart';
-
+import 'account_types.dart';
+import 'bank_account.dart';
 
 void main() {
-  // Create bank object
-  Bank bank = Bank();
+  var bank = Bank();
 
-  // Create accounts
-  var acc1 = SavingsAccount(1001, 'Numa', 1000);
-  var acc2 = CheckingAccount(1002, 'Uma', 200);
-  var acc3 = PremiumAccount(1003, 'Sita', 20000);
+  var acc1 = SavingsAccount(accNo: 1001, holderName: 'Numa', balance: 1000);
+  var acc2 = CheckingAccount(accNo: 1002, holderName: 'Uma', balance: 200);
+  var acc3 = PremiumAccount(accNo: 1003, holderName: 'Sita', balance: 20000);
 
-  bank.addAccount(acc1);
-  bank.addAccount(acc2);
-  bank.addAccount(acc3);
+  // Add accounts to bank
+  bank.createAccount(acc1);
+  bank.createAccount(acc2);
+  bank.createAccount(acc3);
 
-  // Test different actions
-  acc1.deposit(300);
-  acc1.withdraw(200);
-  acc1.calculateInterest();
-  acc1.showInfo();
+  // Display info
+  acc1.displayInfo();
+  acc2.displayInfo();
+  acc3.displayInfo();
 
-  acc2.withdraw(400); // overdraft case
-  acc2.showInfo();
-
-  acc3.calculateInterest();
+  // Transactions
+  acc1.deposit(500);
+  acc2.withdraw(300);
   acc3.withdraw(5000);
-  acc3.showInfo();
 
-  // Transfer money between accounts
-  bank.transferMoney(1001, 1002, 100);
+  // Transfer
+  bank.transfer(1001, 1002, 100);
+
+  // Final info
+  acc1.displayInfo();
+  acc2.displayInfo();
+  acc3.displayInfo();
 }
