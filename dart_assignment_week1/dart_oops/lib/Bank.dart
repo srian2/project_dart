@@ -1,5 +1,5 @@
 import 'bank_account.dart';
-
+import 'account_types.dart';
 class Bank {
   List<BankAccount> accounts = [];
 
@@ -27,7 +27,14 @@ class Bank {
 
     print('Transferred \$${amount.toStringAsFixed(2)} from $fromAccNo to $toAccNo.');
   }
-
+  void applyMonthlyInterest() {
+    for (var acc in accounts) {
+      if (acc is InterestBearing) {
+        acc.calculateInterest();
+        print('Interest added to account ${acc.accountNumber}');
+      }
+    }
+  }
   // Print info of all accounts
   void generateReport() {
     print('--- Bank Accounts Report ---');
@@ -35,5 +42,6 @@ class Bank {
       acc.displayInfo();
     }
     print('----------------------------');
-  }
+  } 
+
 }

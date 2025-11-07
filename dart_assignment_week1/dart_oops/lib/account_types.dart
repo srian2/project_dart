@@ -17,8 +17,9 @@ SavingsAccount({
 @override
 void deposit(double amount){
   balance += amount;
+  addTransaction('Deposited \$${amount}');
   print('Deposited $amount.toStringAsFixed(2) to savings account.');
- }
+}
 
 @override
 void withdraw(double amount){
@@ -34,6 +35,7 @@ if (balance - amount < _minBalance){
 
   balance -= amount;
   _withdrawalCount++;
+  addTransaction('Withdrew \$${amount}');
   print('Withdrew $amount.toStringAsFixed(2) from savings account.');
   }
 
@@ -113,3 +115,35 @@ void calculateInterest(){
 abstract class InterestBearing {
   void calculateInterest();
 }
+
+class StudentAccount extends BankAccount implements InterestBearing {
+  double maxBalance = 5000;
+  StudentAccount({
+    required super.accNo,
+    required super.holderName,
+    required super.balance,
+  });
+  @override
+  void deposit(double amount){
+    if (balance + amount > maxBalance){
+      print('cannot deposit');
+    }else{
+      balance += amount;
+      print('withdrew');
+    }
+  }
+  }
+@override
+  void withdraw(double amount) {
+    if (amount > balance) {
+      print('Insufficient balance.');
+    } else {
+      balance -= amount;
+      print('Withdrawn \$${amount.toStringAsFixed(2)} from Student Account.');
+    }
+  }
+@override
+  void calculateInterest(){
+  print('student account does not have interest');
+}
+  

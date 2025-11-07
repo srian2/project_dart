@@ -33,6 +33,25 @@ set balance(double amount) => _balance = amount;
   print('Account: $_accNo, Name: $_holderName, Balance: \$$_balance');
   }
   }
+  List<String> transactions = [];
+
+void addTransaction(String info) {
+  transactions.add(info);
+}
+ void applyMonthlyInterest() {
+    for (var acc in accounts) {
+      if (acc is InterestBearing) {
+        acc.calculateInterest();
+        print('Interest added to account ${acc.accountNumber}');
+      }
+    }
+  }
+void displayTransactions() {
+  print('--- Transactions for');
+  for (var t in transactions) {
+    print(t);
+  }
+}
 
 
-  //testing
+
